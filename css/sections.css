@@ -1,0 +1,572 @@
+/* ==========================================================================
+   SECTIONS
+   ========================================================================== */
+
+section {
+  padding-block: var(--section-pad-y);
+  position: relative;
+}
+
+/* The header is fixed, so a plain scrollIntoView/anchor jump would land the
+   target flush under it. scroll-margin-top leaves room for the header on
+   both JS-driven smooth scroll and the browser's native #fragment jump. */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Grid/flex items default to min-width:auto, which can force a track wider
+   than the viewport when content (long words, fixed-size mockups) doesn't
+   shrink. Resetting it here is the standard fix for that class of overflow. */
+.hero__grid > *,
+.showreel__grid > *,
+.case-study > *,
+.contact__grid > * {
+  min-width: 0;
+}
+
+.bg-navy {
+  background: var(--color-navy);
+}
+
+.bg-off {
+  background: var(--color-off);
+}
+
+.bg-white {
+  background: var(--color-white);
+}
+
+/* ── HERO ─────────────────────────────────────────────────────────────── */
+.hero {
+  background: var(--color-navy);
+  padding-top: calc(var(--section-pad-y) + 3.5rem);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 195, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 195, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at top, black, transparent 75%);
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero__eyebrow {
+  color: var(--color-mint);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  color: var(--color-white);
+  line-height: 1.08;
+  margin-top: var(--space-sm);
+}
+
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 46ch;
+  margin-top: var(--space-md);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-lg);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-lg);
+}
+
+.hero__visual {
+  position: relative;
+}
+
+/* ── PROBLEMA ─────────────────────────────────────────────────────────── */
+.problema__grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-lg);
+}
+
+.problem-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  border-top: 3px solid var(--color-mint);
+}
+
+.problem-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+}
+
+.problem-card__icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-navy);
+}
+
+.problem-card p {
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.55;
+}
+
+.problema__closing {
+  margin-top: var(--space-xl);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--color-navy);
+  text-align: center;
+  max-width: 42ch;
+  margin-inline: auto;
+}
+
+/* ── FLUJO (usado dentro de "Cómo funciona") ─────────────────────────── */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.flow__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+  position: relative;
+}
+
+.flow__node {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.flow__node svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--color-mint);
+}
+
+.flow__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  top: 52px;
+  width: 1.5px;
+  height: calc(100% - 20px);
+  background: var(--color-border);
+}
+
+.flow__step[data-connected]:not(:last-child)::before {
+  background: var(--color-mint);
+}
+
+.flow__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-navy);
+}
+
+.flow__desc {
+  font-size: var(--fs-small);
+  color: var(--color-gray);
+  margin-top: 2px;
+}
+
+/* ── CÓMO FUNCIONA / SHOWREEL ─────────────────────────────────────────── */
+.showreel {
+  background: var(--color-navy);
+}
+
+.showreel__grid {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+  margin-top: var(--space-lg);
+}
+
+.showreel__caption {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-label);
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+}
+
+.showreel__replay {
+  margin-top: var(--space-md);
+  display: block;
+  margin-inline: auto;
+}
+
+/* ── CAPACIDADES ──────────────────────────────────────────────────────── */
+.capacidades__grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-lg);
+}
+
+.capability-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.capability-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.capability-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.capability-card__icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--color-mint);
+}
+
+.capability-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: var(--space-sm);
+}
+
+.capability-card__row {
+  display: flex;
+  gap: 8px;
+  font-size: var(--fs-small);
+  color: var(--color-gray);
+  line-height: 1.5;
+  padding-block: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.capability-card__row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.capability-card__row strong {
+  color: var(--color-navy);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── CASO DE ÉXITO ────────────────────────────────────────────────────── */
+.case-study {
+  display: grid;
+  gap: var(--space-2xl);
+  margin-top: var(--space-lg);
+}
+
+.case-study__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.case-study__agent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: 10px 18px 10px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.case-study__agent-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-mint);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-md);
+}
+
+.timeline__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-mint);
+  flex-shrink: 0;
+}
+
+.timeline__line {
+  width: 1.5px;
+  flex: 1;
+  background: var(--color-border);
+  margin-top: 4px;
+}
+
+.timeline__item:last-child .timeline__line {
+  display: none;
+}
+
+.timeline__label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mint-2);
+  margin-bottom: 4px;
+}
+
+.timeline__text {
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.timeline__note {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  color: var(--color-gray);
+  font-style: italic;
+}
+
+.case-study__result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+
+/* ── POR QUÉ AETHERIA ─────────────────────────────────────────────────── */
+.why {
+  background: var(--color-navy);
+}
+
+.why__quote {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--color-white);
+  max-width: 24ch;
+  line-height: 1.35;
+}
+
+.why__grid {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+
+.why-point {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.why-point svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--color-mint);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.why-point p {
+  font-size: var(--fs-body);
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+}
+
+.why__tagline {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-display);
+  font-size: var(--fs-body-lg);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.why__tagline em {
+  color: var(--color-mint);
+  font-style: normal;
+}
+
+/* ── CTA FINAL + FORM ─────────────────────────────────────────────────── */
+.cta-final {
+  background: var(--color-navy);
+  text-align: center;
+}
+
+.cta-final__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  color: var(--color-white);
+  max-width: 22ch;
+  margin-inline: auto;
+}
+
+.cta-final__sub {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-body-lg);
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+.cta-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: var(--space-lg);
+}
+
+.contact {
+  background: var(--color-off);
+}
+
+.contact__panel {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(var(--space-lg), 5vw, var(--space-2xl));
+  margin-top: calc(var(--space-2xl) * -1.6);
+  position: relative;
+  z-index: 3;
+}
+
+.contact__intro {
+  margin-bottom: var(--space-lg);
+}
+
+.contact__intro h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.contact__intro p {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  color: var(--color-gray);
+}
+
+/* ── FOOTER ───────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--color-navy-3);
+  padding-block: var(--space-xl);
+  padding-bottom: calc(var(--space-xl) + 70px);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.footer__tagline {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 32ch;
+}
+
+.footer__tagline em {
+  color: var(--color-mint);
+  font-style: normal;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: var(--fs-label);
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.footer__contact {
+  font-size: var(--fs-small);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer__contact a {
+  color: var(--color-mint);
+}

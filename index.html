@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aetheria IA Consulting | Agentes de IA con Nombre Propio para WhatsApp</title>
+<meta name="description" content="Aetheria diseña agentes de inteligencia artificial con nombre propio para clínicas y negocios: atienden WhatsApp, agendan citas y dan seguimiento. Escríbenos por WhatsApp o solicita una cotización.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aetheria IA Consulting | Agentes de IA con Nombre Propio para WhatsApp">
+<meta property="og:description" content="Un nuevo miembro de tu equipo, con nombre propio, que vive en tu WhatsApp: atiende, agenda y da seguimiento a tus pacientes o clientes.">
+<meta property="og:locale" content="es_SV">
+<!-- TODO: agregar og:image cuando exista un asset real. Ejemplo, una vez exista el archivo:
+<meta property="og:image" content="assets/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+-->
+
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="font-family: var(--font-body); background: var(--color-off); color: var(--color-text);">
+
+<!-- ============================== HEADER ============================== -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#inicio" class="logo" aria-label="Aetheria IA Consulting — inicio">
+      <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="9" fill="#1A2E4A"/>
+        <rect width="40" height="40" rx="9" stroke="#00E5C3" stroke-width="1"/>
+        <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+        <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+        <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+        <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+        <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+        <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="logo__type">AETHERIA <em>IA</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#capacidades">Capacidades</a>
+      <a href="#como-trabajamos">Proceso</a>
+      <a href="#casos">Casos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="#" data-whatsapp data-cta="header-whatsapp" class="btn btn-primary" aria-label="Hablar por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span class="header__whatsapp-label">Hablar por WhatsApp</span>
+      </a>
+      <a href="#formulario" data-cta="header-cotizar" class="btn btn-secondary">Solicitar una cotización</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== HERO ================================= -->
+<section id="inicio" class="hero">
+  <div class="container hero__grid">
+    <div>
+      <span class="tag hero__eyebrow">Agentes de IA para clínicas y negocios</span>
+      <h1 class="hero__title">El nuevo miembro de tu equipo tiene nombre propio y vive en tu WhatsApp.</h1>
+      <p class="hero__subtitle">Diseñamos agentes de inteligencia artificial con personalidad propia para clínicas y negocios que atienden por WhatsApp: conversan con tus pacientes o clientes, agendan citas y resuelven dudas por su cuenta — como un miembro más de tu equipo.</p>
+      <div class="hero__actions">
+        <a href="#" data-whatsapp data-cta="hero-whatsapp" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Hablar por WhatsApp
+        </a>
+        <a href="#formulario" data-cta="hero-cotizar" class="btn btn-secondary">Solicitar una cotización</a>
+      </div>
+      <div class="hero__meta">
+        <span class="tag">Con nombre propio</span>
+        <span class="tag">Agenda y da seguimiento</span>
+        <span class="tag">Diseñado para tu negocio</span>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-reveal>
+      <div class="phone-mockup">
+        <div class="phone-mockup__screen">
+          <div class="phone-mockup__header">
+            <div class="phone-mockup__avatar">A</div>
+            <div>
+              <div class="phone-mockup__title">Tu agente</div>
+              <div class="phone-mockup__status">en línea</div>
+            </div>
+          </div>
+          <div class="phone-mockup__body">
+            <div class="chat-bubble chat-bubble--in" style="animation-delay:.1s;">¿Tienen disponibilidad esta semana?</div>
+            <div class="chat-bubble chat-bubble--out" style="animation-delay:.4s;">Sí, tenemos espacio el jueves y el viernes. ¿Cuál prefieres?</div>
+            <div class="chat-typing" style="animation-delay:.7s;"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROBLEMA ============================= -->
+<section id="problema" class="bg-off">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="section-label">El problema</span>
+      <h2 class="section-heading">Esto probablemente ya te está pasando</h2>
+      <p class="section-sub">Cada negocio que atiende por WhatsApp enfrenta las mismas fugas de tiempo y de oportunidades.</p>
+    </div>
+
+    <div class="problema__grid">
+      <div class="problem-card" data-reveal>
+        <div class="problem-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <p>Un cliente escribe a las 9:47pm. Nadie responde hasta el día siguiente. Para cuando alguien contesta, ya resolvió su necesidad en otro lado.</p>
+      </div>
+      <div class="problem-card" data-reveal>
+        <div class="problem-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <p>Tu recepción repite las mismas preguntas todos los días: precios, horarios, disponibilidad, si hay cupo esta semana.</p>
+      </div>
+      <div class="problem-card" data-reveal>
+        <div class="problem-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+        </div>
+        <p>Alguien pregunta por un servicio, nadie le da seguimiento a tiempo, y la oportunidad se enfría sola.</p>
+      </div>
+      <div class="problem-card" data-reveal>
+        <div class="problem-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <p>Tu equipo pasa horas confirmando y reagendando citas por chat, en lugar de atender a quien tiene enfrente.</p>
+      </div>
+    </div>
+
+    <p class="problema__closing" data-reveal>Cada mensaje sin responder es una oportunidad que se va con alguien más.</p>
+  </div>
+</section>
+
+<!-- ====================== CÓMO FUNCIONA (concepto + demo) =============== -->
+<section id="como-funciona" class="showreel" data-showreel-section>
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="section-label" style="color:var(--color-mint);">Cómo funciona</span>
+      <h2 class="section-heading section-heading--on-dark">Así funciona un agente de Aetheria</h2>
+      <p class="section-sub section-sub--on-dark">Tu agente tiene un nombre, un tono y una forma de hablar que tú eliges. Esto es lo que hace, en tiempo real, dentro de WhatsApp.</p>
+    </div>
+
+    <div class="showreel__grid">
+      <div class="flow" data-reveal>
+        <div class="flow__step" data-connected>
+          <div class="flow__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="flow__label" style="color:var(--color-white);">Cliente</div>
+            <div class="flow__desc" style="color:rgba(255,255,255,.5);">Escribe con una pregunta, duda o solicitud.</div>
+          </div>
+        </div>
+        <div class="flow__step">
+          <div class="flow__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div>
+            <div class="flow__label" style="color:var(--color-white);">WhatsApp</div>
+            <div class="flow__desc" style="color:rgba(255,255,255,.5);">El canal que tu cliente ya usa todos los días.</div>
+          </div>
+        </div>
+        <div class="flow__step">
+          <div class="flow__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <div>
+            <div class="flow__label" style="color:var(--color-white);">Tu agente</div>
+            <div class="flow__desc" style="color:rgba(255,255,255,.5);">Tiene el nombre y el tono que tu negocio elige.</div>
+          </div>
+        </div>
+        <div class="flow__step">
+          <div class="flow__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="flow__label" style="color:var(--color-white);">Resultado</div>
+            <div class="flow__desc" style="color:rgba(255,255,255,.5);">Respuesta inmediata, cita agendada o seguimiento hecho.</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="phone-mockup">
+          <div class="phone-mockup__screen">
+            <div class="phone-mockup__header">
+              <div class="phone-mockup__avatar">A</div>
+              <div>
+                <div class="phone-mockup__title">Tu agente</div>
+                <div class="phone-mockup__status">en línea</div>
+              </div>
+            </div>
+            <div class="phone-mockup__body" data-showreel-body></div>
+          </div>
+        </div>
+        <p class="showreel__caption">Ejemplo ilustrativo del tipo de conversación que gestiona un agente de Aetheria.</p>
+        <button type="button" class="btn btn-secondary showreel__replay" data-showreel-replay>Repetir demostración</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CAPACIDADES =========================== -->
+<section id="capacidades" class="bg-off">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="section-label">Capacidades</span>
+      <h2 class="section-heading">Qué puede hacer tu agente</h2>
+      <p class="section-sub">Cada capacidad se diseña alrededor de un problema real, no como una función aislada.</p>
+    </div>
+
+    <div class="capacidades__grid">
+      <div class="capability-card" data-reveal>
+        <div class="capability-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        </div>
+        <h3>Un agente con identidad propia</h3>
+        <div class="capability-card__row"><strong>Qué hace:</strong> Se llama como tú decidas y responde con el tono de tu negocio — no es un menú genérico.</div>
+        <div class="capability-card__row"><strong>Resuelve:</strong> La sensación fría de hablar con un bot sin nombre ni personalidad.</div>
+        <div class="capability-card__row"><strong>Beneficio:</strong> Una experiencia que tus clientes sienten como parte de tu equipo.</div>
+      </div>
+
+      <div class="capability-card" data-reveal>
+        <div class="capability-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <h3>Atención conversacional 24/7</h3>
+        <div class="capability-card__row"><strong>Qué hace:</strong> Responde consultas, precios y disponibilidad en cualquier momento, incluso fuera de horario.</div>
+        <div class="capability-card__row"><strong>Resuelve:</strong> Los mensajes que hoy quedan sin respuesta toda la noche o el fin de semana.</div>
+        <div class="capability-card__row"><strong>Beneficio:</strong> Ningún cliente se queda esperando.</div>
+      </div>
+
+      <div class="capability-card" data-reveal>
+        <div class="capability-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Agendamiento inteligente</h3>
+        <div class="capability-card__row"><strong>Qué hace:</strong> Agenda, cancela y reagenda citas dentro de la misma conversación.</div>
+        <div class="capability-card__row"><strong>Resuelve:</strong> Las idas y vueltas manuales para cuadrar una fecha.</div>
+        <div class="capability-card__row"><strong>Beneficio:</strong> Menos trabajo administrativo, menos citas perdidas.</div>
+      </div>
+
+      <div class="capability-card" data-reveal>
+        <div class="capability-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <h3>Seguimiento automático</h3>
+        <div class="capability-card__row"><strong>Qué hace:</strong> Vuelve a escribir por su cuenta para confirmar o recordar, sin que nadie tenga que acordarse.</div>
+        <div class="capability-card__row"><strong>Resuelve:</strong> Los leads y pacientes que se enfrían por falta de seguimiento.</div>
+        <div class="capability-card__row"><strong>Beneficio:</strong> Más oportunidades que sí se cierran.</div>
+      </div>
+
+      <div class="capability-card" data-reveal>
+        <div class="capability-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Panel de control en tiempo real</h3>
+        <div class="capability-card__row"><strong>Qué hace:</strong> Un dashboard donde ves el desempeño del agente día a día.</div>
+        <div class="capability-card__row"><strong>Resuelve:</strong> La falta de visibilidad sobre lo que pasa en tu canal de WhatsApp.</div>
+        <div class="capability-card__row"><strong>Beneficio:</strong> Decisiones con datos, no con intuición.</div>
+      </div>
+
+      <div class="capability-card" data-reveal>
+        <div class="capability-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <h3>Integraciones</h3>
+        <div class="capability-card__row"><strong>Qué hace hoy:</strong> Se conecta con Google Calendar, para que las citas agendadas aparezcan directo en tu calendario.</div>
+        <div class="capability-card__row"><strong>Resuelve:</strong> Tener la agenda del agente separada de tu calendario real.</div>
+        <div class="capability-card__row"><strong>Beneficio:</strong> Una sola fuente de verdad para tus citas.</div>
+        <div class="capability-card__row"><span class="tag tag--muted">Más integraciones: en desarrollo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CÓMO TRABAJAMOS ======================= -->
+<section id="como-trabajamos" class="bg-white">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="section-label">Cómo trabajamos</span>
+      <h2 class="section-heading">Así construimos tu agente, paso a paso</h2>
+      <p class="section-sub">Sin procesos complicados ni jerga técnica de por medio.</p>
+    </div>
+
+    <div class="timeline" data-reveal>
+      <div class="timeline__item">
+        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div>
+          <div class="timeline__label">1. Conversamos sobre tu negocio</div>
+          <p class="timeline__text">Entendemos cómo atiendes hoy, qué preguntas se repiten y qué es lo que más tiempo te quita.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div>
+          <div class="timeline__label">2. Diseñamos tu agente</div>
+          <p class="timeline__text">Le damos nombre, tono y las respuestas correctas para tu operación específica.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div>
+          <div class="timeline__label">3. Lo probamos contigo</div>
+          <p class="timeline__text">Revisamos juntos las conversaciones antes de que hable con un solo cliente real.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div>
+          <div class="timeline__label">4. Lo ponemos en producción</div>
+          <p class="timeline__text">Empieza a atender tu WhatsApp de verdad, con supervisión cercana los primeros días.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__marker"><span class="timeline__dot"></span></div>
+        <div>
+          <div class="timeline__label">5. Te acompañamos en su evolución</div>
+          <p class="timeline__text">Seguimos ajustando el agente con base en las conversaciones reales que va teniendo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CASO DE ÉXITO ========================= -->
+<section id="casos" class="bg-off">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <span class="section-label">Caso de éxito</span>
+      <h2 class="section-heading">Bernardo, el agente de Clínica Dental Tu Sonrisa</h2>
+    </div>
+
+    <div class="case-study">
+      <div data-reveal>
+        <div class="case-study__header">
+          <div class="case-study__agent-badge">
+            <span class="case-study__agent-avatar">B</span>
+            <span>Bernardo — Tu Sonrisa</span>
+          </div>
+          <span class="tag">En producción</span>
+        </div>
+        <p style="color:var(--color-gray); font-size: var(--fs-body); line-height:1.6;">Clínica Dental Tu Sonrisa necesitaba una forma de atender WhatsApp que no dependiera de que alguien del equipo estuviera disponible en ese momento. Bernardo no es un menú automatizado: es la forma en que Tu Sonrisa decidió que su clínica hablara por WhatsApp — con nombre y personalidad propios, diseñado específicamente para su operación.</p>
+        <div class="case-study__result-tags">
+          <span class="tag tag--muted">Exclusivo para WhatsApp</span>
+          <span class="tag tag--muted">Google Calendar</span>
+          <span class="tag tag--muted">Dashboard en tiempo real</span>
+          <span class="tag tag--muted">Bilingüe (ES/EN)</span>
+        </div>
+      </div>
+
+      <div class="timeline" data-reveal>
+        <div class="timeline__item">
+          <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+          <div>
+            <div class="timeline__label">Problema</div>
+            <p class="timeline__text">Antes de Bernardo, la clínica solo podía responder WhatsApp en horario laboral, y únicamente en español.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+          <div>
+            <div class="timeline__label">Solución</div>
+            <p class="timeline__text">Bernardo agenda, cancela y reagenda citas en lenguaje natural, responde sobre precios y servicios disponibles, y da seguimiento automático a los pacientes.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+          <div>
+            <div class="timeline__label">Implementación</div>
+            <p class="timeline__text">Conectado a Google Calendar, para que la doctora vea sus citas exactamente donde ya está acostumbrada. Incluye un dashboard en tiempo real con el progreso diario, semanal y mensual del agente.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__marker"><span class="timeline__dot"></span></div>
+          <div>
+            <div class="timeline__label">Resultado</div>
+            <p class="timeline__text">Bernardo está en producción desde <strong>el 15 de julio de 2026</strong>. Hoy la clínica atiende consultas los 7 días de la semana, a cualquier hora, y también en inglés — dos capacidades que antes no existían.</p>
+            <p class="timeline__note">Aún es temprano para métricas de conversión; actualizaremos este caso con resultados cuantitativos más adelante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== POR QUÉ AETHERIA ====================== -->
+<section id="por-que" class="why">
+  <div class="container">
+    <p class="section-label" style="color:var(--color-mint);">Por qué Aetheria</p>
+    <h2 class="why__quote" data-reveal>"Entendemos las clínicas desde adentro, no solo la tecnología."</h2>
+
+    <div class="why__grid">
+      <div class="why-point" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <p><strong style="color:#fff;">Diseñado contigo, no para cualquiera.</strong> Cada agente se construye alrededor de cómo tu negocio realmente atiende, no de una plantilla genérica.</p>
+      </div>
+      <div class="why-point" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        <p><strong style="color:#fff;">El agente lleva tu sello, no el nuestro.</strong> Nombre, tono y forma de hablar los define tu negocio, no una configuración por defecto.</p>
+      </div>
+      <div class="why-point" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <p><strong style="color:#fff;">Un solo equipo, de principio a fin.</strong> La misma gente que diseña la estrategia construye y mantiene el agente, sin intermediarios.</p>
+      </div>
+      <div class="why-point" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+        <p><strong style="color:#fff;">Acompañamiento después del lanzamiento.</strong> Seguimos ajustando el agente con las conversaciones reales que va teniendo, no lo dejamos andando solo.</p>
+      </div>
+    </div>
+
+    <p class="why__tagline">Tecnología con <em>propósito</em>. Experticia con valor.</p>
+  </div>
+</section>
+
+<!-- ============================== CTA FINAL ============================= -->
+<section id="contacto" class="cta-final">
+  <div class="container">
+    <h2 class="cta-final__title" data-reveal>¿Cuánto de tu WhatsApp podría estar atendiendo un agente de Aetheria?</h2>
+    <p class="cta-final__sub" data-reveal>Cuéntanos cómo funciona tu negocio y diseñemos juntos el nuevo miembro de tu equipo.</p>
+    <div class="cta-final__actions" data-reveal>
+      <a href="#" data-whatsapp data-cta="ctafinal-whatsapp" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Hablar por WhatsApp
+        </a>
+      <a href="#formulario" data-cta="ctafinal-cotizar" class="btn btn-secondary">Solicitar una cotización</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FORMULARIO ============================ -->
+<section id="formulario" class="contact">
+  <div class="container">
+    <div class="contact__panel" data-reveal>
+      <div class="contact__grid">
+        <div class="contact__intro">
+          <h3>¿Prefieres contarnos por escrito?</h3>
+          <p>Completa este formulario y te contactamos para revisar tu caso. Sin compromiso.</p>
+        </div>
+
+        <form class="form" data-quote-form novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required autocomplete="name">
+              <span class="field-error">Por favor ingresa tu nombre.</span>
+            </div>
+            <div class="field">
+              <label for="empresa">Empresa / Clínica</label>
+              <input type="text" id="empresa" name="empresa" required autocomplete="organization">
+              <span class="field-error">Por favor ingresa el nombre de tu negocio.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="whatsapp">WhatsApp</label>
+              <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel" placeholder="+503 0000 0000">
+              <span class="field-error">Ingresa un número de WhatsApp válido.</span>
+            </div>
+            <div class="field">
+              <label for="tipo-negocio">Tipo de negocio</label>
+              <select id="tipo-negocio" name="tipo_negocio" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="clinica-dental">Clínica dental</option>
+                <option value="clinica-medica">Clínica médica</option>
+                <option value="profesional-salud">Profesional de la salud</option>
+                <option value="pyme">Empresa pequeña o mediana</option>
+                <option value="otro">Otro</option>
+              </select>
+              <span class="field-error">Selecciona el tipo de negocio.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email <span style="color:var(--color-gray); font-weight:400;">(opcional)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email">
+              <span class="field-error">Ingresa un correo válido.</span>
+            </div>
+            <div class="field">
+              <label for="automatizar">¿Qué te gustaría automatizar? <span style="color:var(--color-gray); font-weight:400;">(opcional)</span></label>
+              <select id="automatizar" name="automatizar">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="atencion-whatsapp">Atención por WhatsApp</option>
+                <option value="agendamiento">Agendamiento de citas</option>
+                <option value="seguimiento">Seguimiento a clientes o pacientes</option>
+                <option value="captura-leads">Captura de leads</option>
+                <option value="otro">Otro / no estoy seguro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje <span style="color:var(--color-gray); font-weight:400;">(opcional)</span></label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente qué necesitas"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" data-form-submit data-cta="form-submit">Solicitar una cotización</button>
+          <p class="form-privacy">Usaremos tus datos únicamente para contactarte.</p>
+
+          <div class="form-status form-status--success" data-form-status="success">✅ Recibimos tu solicitud. Te contactaremos pronto.</div>
+          <div class="form-status form-status--error" data-form-status="error">⚠️ Ocurrió un error al enviar. Intenta de nuevo o escríbenos por WhatsApp.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ================================ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <a href="#inicio" class="logo" aria-label="Aetheria IA Consulting">
+        <svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#1A2E4A"/>
+          <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+          <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__type">AETHERIA <em>IA</em></span>
+      </a>
+      <p class="footer__tagline">Tecnología con <em>propósito</em>. Experticia con valor.</p>
+    </div>
+
+    <p class="footer__contact">WhatsApp: <a href="#" data-whatsapp data-cta="footer-whatsapp">+503 7435-1282</a></p>
+
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Aetheria IA Consulting. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== MOBILE STICKY BAR ===================== -->
+<div class="mobile-bar">
+  <a href="#formulario" data-cta="mobile-cotizar" class="btn btn-secondary">Solicitar una cotización</a>
+  <a href="#" data-whatsapp data-cta="mobile-whatsapp" class="btn btn-primary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script src="js/whatsapp.js" defer></script>
+<script src="js/form.js" defer></script>
+<script src="js/animations.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

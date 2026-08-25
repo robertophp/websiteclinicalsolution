@@ -1,0 +1,97 @@
+/* ==========================================================================
+   RESPONSIVE — mobile-first, min-width overrides
+   ========================================================================== */
+
+/* ── Tablet: 768px+ ───────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .problema__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .capacidades__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero__actions {
+    align-items: center;
+  }
+
+  .cta-final__actions .btn,
+  .hero__actions .btn {
+    min-width: 200px;
+  }
+}
+
+/* ── Desktop: 1024px+ ─────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .nav a {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color var(--transition-fast);
+  }
+
+  .nav a:hover {
+    color: var(--color-mint);
+  }
+
+  .header__whatsapp-label {
+    display: inline;
+  }
+
+  .header__actions {
+    display: flex;
+  }
+
+  .mobile-bar {
+    display: none;
+  }
+
+  .footer {
+    padding-bottom: var(--space-xl);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .showreel__grid {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+
+  .capacidades__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .case-study {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .why__grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-2xl);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+/* ── Large desktop: 1280px+ ───────────────────────────────────────────── */
+@media (min-width: 1280px) {
+  :root {
+    --container-pad: 2.5rem;
+  }
+}

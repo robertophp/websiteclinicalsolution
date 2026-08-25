@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identidad de Marca — Aetheria IA Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0A1628;
+  --navy2:#1A2E4A;
+  --navy3:#0D2140;
+  --mint:#00E5C3;
+  --mint2:#00C4A8;
+  --white:#FFFFFF;
+  --off:#F8FAFB;
+  --gray:#6B7280;
+  --lgray:#F3F4F6;
+  --border:#E5E7EB;
+  --text:#111827;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);line-height:1.6;}
+.page{max-width:900px;margin:0 auto;padding:0 1.5rem 4rem;}
+
+/* ── COVER ── */
+.cover{background:var(--navy);min-height:380px;display:flex;flex-direction:column;justify-content:space-between;padding:3rem;position:relative;overflow:hidden;margin-bottom:3rem;}
+.cover::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,195,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,195,.03) 1px,transparent 1px);background-size:32px 32px;}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+.cover-badge{background:rgba(0,229,195,.12);border:0.5px solid rgba(0,229,195,.3);color:var(--mint);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:20px;}
+.cover-bottom{position:relative;z-index:2;}
+.cover-title{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:#fff;line-height:1;}
+.cover-title span{color:var(--mint);}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.5);margin-top:8px;}
+.cover-meta{display:flex;gap:2rem;margin-top:2rem;}
+.cover-meta-item label{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:2px;}
+.cover-meta-item span{font-size:13px;color:rgba(255,255,255,.7);}
+
+/* ── SECTIONS ── */
+.section{margin-bottom:3rem;}
+.section-label{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mint2);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.section-label::before{content:'';width:20px;height:1.5px;background:var(--mint2);display:block;flex-shrink:0;}
+.section-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.section-sub{font-size:14px;color:var(--gray);margin-bottom:1.5rem;max-width:600px;}
+hr.divider{border:none;border-top:0.5px solid var(--border);margin-bottom:1.5rem;}
+
+/* ── LOGO ── */
+.logo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:1.5rem;}
+.logo-card{border-radius:12px;padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;border:0.5px solid var(--border);}
+.logo-card.dark{background:var(--navy);}
+.logo-card.light{background:#fff;}
+.logo-card.mono{background:var(--lgray);}
+.logo-card-label{font-size:11px;color:var(--gray);text-align:center;}
+.logo-card.dark .logo-card-label{color:rgba(255,255,255,.4);}
+
+/* ── LOGO SVG (inline) ── */
+.logo-full{display:flex;align-items:center;gap:10px;}
+.logo-full .logotype{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.05em;}
+
+/* ── COLORS ── */
+.color-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1.5rem;}
+.color-swatch{border-radius:10px;overflow:hidden;border:0.5px solid var(--border);}
+.color-swatch .swatch-block{height:72px;}
+.color-swatch .swatch-info{padding:8px 10px;background:#fff;}
+.color-swatch .swatch-name{font-size:12px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.color-swatch .swatch-hex{font-size:11px;color:var(--gray);font-family:monospace;}
+
+/* ── TYPOGRAPHY ── */
+.type-showcase{background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.type-row{display:flex;align-items:baseline;gap:1rem;padding:0.75rem 0;border-bottom:0.5px solid var(--border);}
+.type-row:last-child{border-bottom:none;}
+.type-meta{min-width:140px;font-size:11px;color:var(--gray);line-height:1.5;}
+.type-meta strong{display:block;font-size:12px;color:var(--text);font-weight:500;}
+
+/* ── PERSONALITY ── */
+.personality-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.5rem;}
+.personality-card{background:#fff;border:0.5px solid var(--border);border-radius:10px;padding:1rem 1.1rem;border-top:3px solid var(--mint);}
+.personality-card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.personality-card p{font-size:12px;color:var(--gray);line-height:1.5;}
+
+/* ── VOICE ── */
+.voice-card{background:#fff;border:0.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+.voice-card-header{background:var(--navy);padding:.75rem 1.25rem;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.voice-examples{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.voice-col{padding:1rem 1.25rem;}
+.voice-col:first-child{border-right:0.5px solid var(--border);}
+.voice-col-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;}
+.voice-col.do .voice-col-label{color:#16A34A;}
+.voice-col.dont .voice-col-label{color:#DC2626;}
+.voice-item{font-size:13px;color:var(--text);padding:.4rem 0;border-bottom:0.5px solid var(--border);line-height:1.45;}
+.voice-item:last-child{border-bottom:none;}
+.voice-item.bad{color:var(--gray);text-decoration:line-through;}
+
+/* ── DIFFERENTIATOR ── */
+.differentiator{background:var(--navy);border-radius:14px;padding:2rem;position:relative;overflow:hidden;margin-bottom:1.5rem;}
+.differentiator::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mint);}
+.differentiator-quote{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:.75rem;}
+.differentiator-sub{font-size:13px;color:rgba(255,255,255,.5);}
+
+/* ── AUDIENCE ── */
+.audience-card{background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;margin-bottom:1rem;}
+.audience-avatar{width:48px;height:48px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.audience-avatar svg{width:22px;height:22px;stroke:var(--mint);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.audience-card h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.audience-card p{font-size:13px;color:var(--gray);line-height:1.5;margin-bottom:.5rem;}
+.pain-list{display:flex;flex-wrap:wrap;gap:5px;}
+.pain-tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--lgray);color:var(--gray);}
+
+/* ── USAGE RULES ── */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rule-card{border-radius:10px;padding:1rem 1.1rem;border:0.5px solid var(--border);}
+.rule-card.do{border-top:3px solid #16A34A;}
+.rule-card.dont{border-top:3px solid #DC2626;}
+.rule-card .rule-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;}
+.rule-card.do .rule-label{color:#16A34A;}
+.rule-card.dont .rule-label{color:#DC2626;}
+.rule-card ul{list-style:none;padding:0;}
+.rule-card ul li{font-size:12.5px;color:var(--text);padding:3px 0;padding-left:12px;position:relative;}
+.rule-card ul li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;}
+.rule-card.do ul li::before{background:#16A34A;}
+.rule-card.dont ul li::before{background:#DC2626;}
+
+/* ── TAGLINE ── */
+.tagline-showcase{background:var(--navy);border-radius:14px;padding:2.5rem;text-align:center;margin-bottom:1.5rem;position:relative;overflow:hidden;}
+.tagline-showcase::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--mint);}
+.tagline-showcase::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--mint);}
+.tagline-text{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;line-height:1.2;}
+.tagline-text em{color:var(--mint);font-style:normal;}
+.tagline-note{font-size:12px;color:rgba(255,255,255,.35);margin-top:.75rem;}
+
+/* ── FOOTER ── */
+.doc-footer{border-top:0.5px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;margin-top:2rem;}
+.doc-footer .footer-logo{display:flex;align-items:center;gap:8px;}
+.doc-footer .footer-text{font-size:11px;color:var(--gray);}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <!-- Logo mark SVG -->
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="9" fill="#0A1628"/>
+      <rect width="40" height="40" rx="9" stroke="#00E5C3" stroke-width="1"/>
+      <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+      <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+      <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+      <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+      <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+      <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div class="cover-badge">Manual de Identidad de Marca</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-title">AETHERIA <span>IA</span><br>Consulting</div>
+    <div class="cover-sub">Guía de identidad visual y comunicación — versión 1.0</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><label>Tagline</label><span>Tecnología con propósito. Experticia con valor.</span></div>
+      <div class="cover-meta-item"><label>Mercado</label><span>Clínicas de salud, Centroamérica</span></div>
+      <div class="cover-meta-item"><label>Versión</label><span>Julio 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. LOGO -->
+<div class="section">
+  <div class="section-label">01 — Identidad visual</div>
+  <div class="section-title">El logo</div>
+  <div class="section-sub">El logo de Aetheria IA Consulting tiene dos partes: el ícono (logomark) y el logotipo. Siempre van juntos en comunicaciones formales.</div>
+  <hr class="divider">
+
+  <div class="logo-grid">
+    <!-- Versión principal (fondo oscuro) -->
+    <div class="logo-card dark">
+      <div class="logo-full">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="9" fill="#1A2E4A"/>
+          <rect width="40" height="40" rx="9" stroke="#00E5C3" stroke-width="1"/>
+          <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+          <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="logotype" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;">
+          <span style="color:#fff;">AETHERIA </span><span style="color:#00E5C3;">IA</span>
+        </div>
+      </div>
+      <div class="logo-card-label">Versión principal<br>sobre fondo oscuro</div>
+    </div>
+
+    <!-- Versión fondo blanco -->
+    <div class="logo-card light">
+      <div class="logo-full">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="9" fill="#0A1628"/>
+          <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+          <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="logotype" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;">
+          <span style="color:#0A1628;">AETHERIA </span><span style="color:#00E5C3;">IA</span>
+        </div>
+      </div>
+      <div class="logo-card-label" style="color:var(--gray);">Versión estándar<br>sobre fondo blanco</div>
+    </div>
+
+    <!-- Ícono solo -->
+    <div class="logo-card mono">
+      <svg width="52" height="52" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="9" fill="#0A1628"/>
+        <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+        <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+        <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+        <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+        <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+        <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-card-label" style="color:var(--gray);">Ícono solo<br>uso en redes y avatar</div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:0.5px solid var(--border);border-radius:10px;padding:1rem 1.25rem;">
+    <p style="font-size:13px;color:var(--gray);line-height:1.6;"><strong style="color:var(--text);">Sobre el ícono:</strong> La "A" formada por nodos y conexiones representa la arquitectura de IA: precisión técnica, conectividad y estructura. Los cinco nodos (tres vértices + dos del puente) simbolizan los puntos de contacto del ecosistema: paciente, clínica, IA, datos y equipo humano.</p>
+  </div>
+</div>
+
+<!-- 2. COLORES -->
+<div class="section">
+  <div class="section-label">02 — Paleta de colores</div>
+  <div class="section-title">Colores oficiales</div>
+  <div class="section-sub">Dos colores primarios y tres secundarios de soporte. Usar siempre los códigos exactos.</div>
+  <hr class="divider">
+
+  <p style="font-size:12px;color:var(--gray);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:500;">Primarios</p>
+  <div class="color-row" style="grid-template-columns:1fr 1fr;margin-bottom:1rem;">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#0A1628;"></div>
+      <div class="swatch-info"><div class="swatch-name">Navy — Primario</div><div class="swatch-hex">#0A1628</div><div class="swatch-hex" style="color:#9CA3AF;font-size:10px;">RGB 10 · 22 · 40</div></div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#00E5C3;"></div>
+      <div class="swatch-info"><div class="swatch-name">Mint — Acento</div><div class="swatch-hex">#00E5C3</div><div class="swatch-hex" style="color:#9CA3AF;font-size:10px;">RGB 0 · 229 · 195</div></div>
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:var(--gray);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:500;">Secundarios</p>
+  <div class="color-row" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#1A2E4A;"></div>
+      <div class="swatch-info"><div class="swatch-name">Navy medio</div><div class="swatch-hex">#1A2E4A</div></div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#FFFFFF;border-bottom:0.5px solid var(--border);"></div>
+      <div class="swatch-info"><div class="swatch-name">Blanco</div><div class="swatch-hex">#FFFFFF</div></div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#F3F4F6;"></div>
+      <div class="swatch-info"><div class="swatch-name">Gris fondo</div><div class="swatch-hex">#F3F4F6</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. TIPOGRAFÍA -->
+<div class="section">
+  <div class="section-label">03 — Tipografía</div>
+  <div class="section-title">Sistema tipográfico</div>
+  <div class="section-sub">Dos fuentes complementarias. Syne para títulos e impacto, DM Sans para texto corrido y comunicaciones.</div>
+  <hr class="divider">
+
+  <div class="type-showcase">
+    <div class="type-row">
+      <div class="type-meta"><strong>Syne — Títulos</strong>font-weight: 800<br>Headings, portadas, displays</div>
+      <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--navy);line-height:1;">Aetheria IA</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><strong>Syne — Subtítulos</strong>font-weight: 700<br>Secciones, nombres de producto</div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--navy);">Ecosistema de IA para clínicas</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><strong>DM Sans — Cuerpo</strong>font-weight: 400<br>Párrafos, propuestas, correos</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);max-width:420px;line-height:1.6;">Automatizamos la primera línea de atención de tu clínica con IA de precisión médica, para que ningún paciente se quede sin respuesta.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><strong>DM Sans — Labels</strong>font-weight: 500, uppercase<br>Etiquetas, categorías, badges</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mint2);">Inteligencia artificial para clínicas</div>
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:var(--gray);margin-top:.5rem;">Las dos fuentes son gratuitas en Google Fonts. Descargar en: fonts.google.com/specimen/Syne y fonts.google.com/specimen/DM+Sans</p>
+</div>
+
+<!-- 4. PERSONALIDAD -->
+<div class="section">
+  <div class="section-label">04 — Personalidad</div>
+  <div class="section-title">Cómo es Aetheria</div>
+  <div class="section-sub">Tres atributos que definen el carácter de la marca en todo lo que comunica.</div>
+  <hr class="divider">
+
+  <div class="personality-grid">
+    <div class="personality-card">
+      <h4>Experta y precisa</h4>
+      <p>Cada solución tiene rigor técnico detrás. Aetheria habla con datos, no con promesas. El cliente confía porque siente que hay conocimiento real.</p>
+    </div>
+    <div class="personality-card">
+      <h4>Innovadora y audaz</h4>
+      <p>Va un paso adelante del mercado en Centroamérica. No espera a que la tecnología sea mainstream para adoptarla — la trae primero.</p>
+    </div>
+    <div class="personality-card">
+      <h4>Confiable y seria</h4>
+      <p>Cumple lo que promete. El cliente siente que está en buenas manos desde el primer contacto hasta el Go-Live y más allá.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 5. TONO DE VOZ -->
+<div class="section">
+  <div class="section-label">05 — Tono de voz</div>
+  <div class="section-title">Cómo habla Aetheria</div>
+  <div class="section-sub">Cercano y consultivo: como un socio que acompaña, no un proveedor que vende.</div>
+  <hr class="divider">
+
+  <div class="voice-card">
+    <div class="voice-card-header">Correos y mensajes con clientes</div>
+    <div class="voice-examples">
+      <div class="voice-col do">
+        <div class="voice-col-label">Sí decimos</div>
+        <div class="voice-item">"Queremos asegurarnos de que el sistema funcione exactamente como su clínica lo necesita."</div>
+        <div class="voice-item">"¿Podemos agendar 30 minutos esta semana para revisar cómo va el sistema?"</div>
+        <div class="voice-item">"Encontramos una mejor forma de manejar las urgencias. ¿Le parece si lo ajustamos?"</div>
+      </div>
+      <div class="voice-col dont">
+        <div class="voice-col-label">No decimos</div>
+        <div class="voice-item bad">"Nuestro robusto ecosistema de IA potencia el engagement de sus pacientes."</div>
+        <div class="voice-item bad">"Adjunto encontrará la propuesta técnica para su consideración."</div>
+        <div class="voice-item bad">"Implementamos soluciones de vanguardia con impacto disruptivo."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="voice-card" style="margin-top:10px;">
+    <div class="voice-card-header">Redes sociales y contenido</div>
+    <div class="voice-examples">
+      <div class="voice-col do">
+        <div class="voice-col-label">Sí decimos</div>
+        <div class="voice-item">"¿Cuántos pacientes perdiste hoy porque nadie respondió a las 10pm?"</div>
+        <div class="voice-item">"No es un chatbot. Es la recepcionista de tu clínica que nunca se va a dormir."</div>
+        <div class="voice-item">"La IA ya hizo el triaje. Tu equipo llega a trabajar sabiendo qué es urgente."</div>
+      </div>
+      <div class="voice-col dont">
+        <div class="voice-col-label">No decimos</div>
+        <div class="voice-item bad">"¡Transforma tu clínica con el poder de la IA! 🚀🤖✨"</div>
+        <div class="voice-item bad">"Somos líderes en soluciones de inteligencia artificial para el sector salud."</div>
+        <div class="voice-item bad">"Conoce nuestra propuesta de valor diferencial en automatización conversacional."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. DIFERENCIADOR -->
+<div class="section">
+  <div class="section-label">06 — Diferenciador</div>
+  <div class="section-title">Por qué Aetheria</div>
+  <hr class="divider">
+
+  <div class="differentiator">
+    <div class="differentiator-quote">"Entendemos las clínicas<br>desde adentro, no solo la tecnología."</div>
+    <div class="differentiator-sub">No vendemos IA genérica. Diseñamos cada sistema para la operación real de una clínica: sus horarios, sus urgencias, su forma de atender pacientes. Combinamos estrategia de negocio con ingeniería de precisión en un mismo equipo, sin intermediarios.</div>
+  </div>
+</div>
+
+<!-- 7. AUDIENCIA -->
+<div class="section">
+  <div class="section-label">07 — Audiencia</div>
+  <div class="section-title">A quién le habla Aetheria</div>
+  <hr class="divider">
+
+  <div class="audience-card">
+    <div class="audience-avatar">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+    <div>
+      <h4>El médico que también dirige su clínica</h4>
+      <p>Es experto en salud, no en tecnología ni administración. Quiere profesionalizar su operación sin perder el foco en sus pacientes. Busca un aliado que entienda su mundo y que le simplifique — no que le complique — la tecnología.</p>
+      <div class="pain-list">
+        <span class="pain-tag">Pierde pacientes fuera del horario</span>
+        <span class="pain-tag">Recepción saturada</span>
+        <span class="pain-tag">Sin datos para decidir</span>
+        <span class="pain-tag">No quiere un chatbot genérico</span>
+        <span class="pain-tag">Quiere crecer sin contratar más personal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. TAGLINE -->
+<div class="section">
+  <div class="section-label">08 — Tagline</div>
+  <div class="section-title">La frase que define a Aetheria</div>
+  <hr class="divider">
+
+  <div class="tagline-showcase">
+    <div class="tagline-text"><em>Tecnología con propósito.</em><br>Experticia con valor.</div>
+    <div class="tagline-note">Usar siempre completo, nunca solo la primera o la segunda parte.</div>
+  </div>
+</div>
+
+<!-- 9. REGLAS DE USO -->
+<div class="section">
+  <div class="section-label">09 — Reglas de uso</div>
+  <div class="section-title">Qué hacer y qué evitar</div>
+  <hr class="divider">
+
+  <div class="rules-grid">
+    <div class="rule-card do">
+      <div class="rule-label">Sí hacer</div>
+      <ul>
+        <li>Usar siempre los colores navy #0A1628 y mint #00E5C3 como base</li>
+        <li>Dejar espacio en blanco alrededor del logo (mínimo igual al alto del ícono)</li>
+        <li>Usar Syne solo para títulos, DM Sans para todo lo demás</li>
+        <li>Hablar en primera persona del plural: "diseñamos", "construimos", "acompañamos"</li>
+        <li>Nombrar la empresa como "Aetheria IA Consulting" en comunicaciones formales</li>
+        <li>Usar el tagline completo, siempre en el mismo orden</li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <div class="rule-label">No hacer</div>
+      <ul>
+        <li>Cambiar los colores del logo o usar versiones no definidas aquí</li>
+        <li>Estirar, rotar o modificar el ícono</li>
+        <li>Usar el logo sobre fondos de color que no sean navy o blanco</li>
+        <li>Usar jerga corporativa: "robusto", "disruptivo", "de vanguardia", "potenciar"</li>
+        <li>Usar solo "Aetheria" o "Aetheria IA" — siempre el nombre completo en formalidades</li>
+        <li>Mezclar las fuentes tipográficas con otras no aprobadas</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="footer-logo">
+    <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+      <rect width="40" height="40" rx="9" fill="#0A1628"/>
+      <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+      <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+      <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+      <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+      <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+      <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);">AETHERIA <span style="color:#00E5C3;">IA</span></span>
+  </div>
+  <div class="footer-text">Manual de Identidad de Marca v1.0 · Julio 2026 · Documento interno</div>
+</div>
+
+</div>
+</body>
+</html>
