@@ -87,6 +87,11 @@
     grid-template-columns: 0.9fr 1.1fr;
     gap: var(--space-2xl);
   }
+
+  .spotlight {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+  }
 }
 
 /* ── Large desktop: 1280px+ ───────────────────────────────────────────── */

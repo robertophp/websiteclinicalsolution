@@ -1,6 +1,7 @@
 /**
  * animations.js — scroll reveals, header state, the "Cómo funciona" flow
- * diagram connectors, and the WhatsApp showreel chat sequencer.
+ * diagram connectors, the WhatsApp showreel chat sequencer, the "Cómo
+ * trabajamos" stepper, and the hero's cursor-reactive glow.
  *
  * Deliberately dependency-free (IntersectionObserver + requestAnimationFrame
  * timers) instead of pulling in GSAP: the motion here is simple enough that
@@ -153,10 +154,120 @@ function initShowreel() {
   }
 }
 
+/* ── "Cómo trabajamos" stepper ────────────────────────────────────────── */
+
+function initStepper() {
+  const stepper = document.querySelector('[data-stepper]');
+  if (!stepper) return;
+
+  const tabs = Array.from(stepper.querySelectorAll('.stepper__tab'));
+  const panels = stepper.querySelectorAll('.stepper__panel-item');
+
+  function activate(tab, { focus = false } = {}) {
+    const step = tab.getAttribute('data-step');
+
+    tabs.forEach((t) => {
+      const isActive = t === tab;
+      t.classList.toggle('is-active', isActive);
+      t.setAttribute('aria-selected', String(isActive));
+      t.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+
+    panels.forEach((panel) => {
+      panel.classList.toggle('is-active', panel.getAttribute('data-step-panel') === step);
+    });
+
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab));
+
+    // WAI-ARIA "automatic activation" tabs pattern: arrow keys move focus
+    // between tabs and activate the newly focused one; Home/End jump to
+    // the first/last tab.
+    tab.addEventListener('keydown', (event) => {
+      let targetIndex = null;
+
+      if (event.key === 'ArrowRight') targetIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') targetIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') targetIndex = 0;
+      else if (event.key === 'End') targetIndex = tabs.length - 1;
+
+      if (targetIndex === null) return;
+
+      event.preventDefault();
+      activate(tabs[targetIndex], { focus: true });
+    });
+  });
+}
+
+/* ── Hero cursor-reactive glow ────────────────────────────────────────── */
+
+function initCursorGlow() {
+  const hero = document.querySelector('.hero');
+  const glow = document.querySelector('[data-glow-mint]');
+  if (!hero || !glow) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (prefersReducedMotion || !isFinePointer) return;
+
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let raf = null;
+
+  const maxOffset = 40;
+
+  function render() {
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    glow.style.transform = `translate(${currentX}px, ${currentY}px)`;
+    raf = requestAnimationFrame(render);
+  }
+
+  hero.addEventListener('mousemove', (event) => {
+    const rect = hero.getBoundingClientRect();
+    const relX = (event.clientX - rect.left) / rect.width - 0.5;
+    const relY = (event.clientY - rect.top) / rect.height - 0.5;
+    targetX = relX * maxOffset * 2;
+    targetY = relY * maxOffset * 2;
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    targetX = 0;
+    targetY = 0;
+  });
+
+  raf = requestAnimationFrame(render);
+}
+
+/* ── Card spotlight (cursor-following glow inside cards) ─────────────── */
+
+function initCardSpotlight() {
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (!isFinePointer) return;
+
+  const cards = document.querySelectorAll('.problem-card, .capability-card');
+
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    });
+  });
+}
+
 window.Aetheria = window.Aetheria || {};
 window.Aetheria.initAnimations = function initAnimations() {
   initScrollReveal();
   initHeaderState();
   initFlowDiagram();
   initShowreel();
+  initStepper();
+  initCursorGlow();
+  initCardSpotlight();
 };

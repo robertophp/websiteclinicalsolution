@@ -68,11 +68,13 @@
 </header>
 
 <!-- ============================== HERO ================================= -->
-<section id="inicio" class="hero">
+<section id="inicio" class="hero section-fade-bottom">
+  <div class="glow glow--mint" data-glow-mint aria-hidden="true"></div>
+  <div class="glow glow--navy" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div>
       <span class="tag hero__eyebrow">Agentes de IA para clínicas y negocios</span>
-      <h1 class="hero__title">El nuevo miembro de tu equipo tiene nombre propio y vive en tu WhatsApp.</h1>
+      <h1 class="hero__title">El nuevo miembro de tu equipo tiene <span class="text-gradient">nombre propio y vive en tu WhatsApp</span>.</h1>
       <p class="hero__subtitle">Diseñamos agentes de inteligencia artificial con personalidad propia para clínicas y negocios que atienden por WhatsApp: conversan con tus pacientes o clientes, agendan citas y resuelven dudas por su cuenta — como un miembro más de tu equipo.</p>
       <div class="hero__actions">
         <a href="#" data-whatsapp data-cta="hero-whatsapp" class="btn btn-primary">
@@ -113,7 +115,7 @@
 <section id="problema" class="bg-off">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="section-label">El problema</span>
+      <span class="section-label" style="color:var(--color-mint-dark);">El problema</span>
       <h2 class="section-heading">Esto probablemente ya te está pasando</h2>
       <p class="section-sub">Cada negocio que atiende por WhatsApp enfrenta las mismas fugas de tiempo y de oportunidades.</p>
     </div>
@@ -150,7 +152,9 @@
 </section>
 
 <!-- ====================== CÓMO FUNCIONA (concepto + demo) =============== -->
-<section id="como-funciona" class="showreel" data-showreel-section>
+<section id="como-funciona" class="showreel section-fade-bottom" data-showreel-section>
+  <div class="glow glow--mint" aria-hidden="true"></div>
+  <div class="glow glow--navy" aria-hidden="true"></div>
   <div class="container">
     <div class="section-header" data-reveal>
       <span class="section-label" style="color:var(--color-mint);">Cómo funciona</span>
@@ -222,22 +226,48 @@
 <section id="capacidades" class="bg-off">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="section-label">Capacidades</span>
+      <span class="section-label" style="color:var(--color-mint-dark);">Capacidades</span>
       <h2 class="section-heading">Qué puede hacer tu agente</h2>
       <p class="section-sub">Cada capacidad se diseña alrededor de un problema real, no como una función aislada.</p>
     </div>
 
-    <div class="capacidades__grid">
-      <div class="capability-card" data-reveal>
-        <div class="capability-card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-        </div>
-        <h3>Un agente con identidad propia</h3>
-        <div class="capability-card__row"><strong>Qué hace:</strong> Se llama como tú decidas y responde con el tono de tu negocio — no es un menú genérico.</div>
-        <div class="capability-card__row"><strong>Resuelve:</strong> La sensación fría de hablar con un bot sin nombre ni personalidad.</div>
-        <div class="capability-card__row"><strong>Beneficio:</strong> Una experiencia que tus clientes sienten como parte de tu equipo.</div>
+    <div class="spotlight" data-reveal>
+      <div class="spotlight__visual">
+        <div class="spotlight__glow" aria-hidden="true"></div>
+        <svg class="spotlight__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#1A2E4A"/>
+          <rect width="40" height="40" rx="9" stroke="#00E5C3" stroke-width="1"/>
+          <circle cx="20" cy="10" r="2.5" fill="#00E5C3"/>
+          <circle cx="11" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="29" cy="30" r="2.5" fill="#00E5C3"/>
+          <circle cx="15.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <circle cx="24.5" cy="21" r="1.8" fill="#00E5C3"/>
+          <line x1="20" y1="10" x2="11" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="29" y2="30" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="15.5" y1="21" x2="24.5" y2="21" stroke="#00E5C3" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
       </div>
+      <div class="spotlight__content">
+        <span class="section-label">La diferencia empieza aquí</span>
+        <h3 class="spotlight__title">Un agente con identidad propia</h3>
+        <div class="spotlight__list">
+          <div class="spotlight__item">
+            <strong>Qué hace</strong>
+            <p>Se llama como tú decidas y responde con el tono de tu negocio — no es un menú genérico.</p>
+          </div>
+          <div class="spotlight__item">
+            <strong>Resuelve</strong>
+            <p>La sensación fría de hablar con un bot sin nombre ni personalidad.</p>
+          </div>
+          <div class="spotlight__item">
+            <strong>Beneficio</strong>
+            <p>Una experiencia que tus clientes sienten como parte de tu equipo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <div class="capacidades__grid">
       <div class="capability-card" data-reveal>
         <div class="capability-card__icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -296,45 +326,60 @@
 <section id="como-trabajamos" class="bg-white">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="section-label">Cómo trabajamos</span>
+      <span class="section-label" style="color:var(--color-mint-dark);">Cómo trabajamos</span>
       <h2 class="section-heading">Así construimos tu agente, paso a paso</h2>
       <p class="section-sub">Sin procesos complicados ni jerga técnica de por medio.</p>
     </div>
 
-    <div class="timeline" data-reveal>
-      <div class="timeline__item">
-        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
-        <div>
-          <div class="timeline__label">1. Conversamos sobre tu negocio</div>
-          <p class="timeline__text">Entendemos cómo atiendes hoy, qué preguntas se repiten y qué es lo que más tiempo te quita.</p>
-        </div>
+    <div class="stepper" data-reveal data-stepper>
+      <div class="stepper__tabs" role="tablist" aria-label="Pasos del proceso">
+        <button class="stepper__tab is-active" type="button" role="tab" id="step-tab-1" aria-selected="true" aria-controls="step-panel-1" tabindex="0" data-step="1">
+          <span class="stepper__tab-index">01</span>
+          <span class="stepper__tab-label">Conversamos sobre tu negocio</span>
+        </button>
+        <button class="stepper__tab" type="button" role="tab" id="step-tab-2" aria-selected="false" aria-controls="step-panel-2" tabindex="-1" data-step="2">
+          <span class="stepper__tab-index">02</span>
+          <span class="stepper__tab-label">Diseñamos tu agente</span>
+        </button>
+        <button class="stepper__tab" type="button" role="tab" id="step-tab-3" aria-selected="false" aria-controls="step-panel-3" tabindex="-1" data-step="3">
+          <span class="stepper__tab-index">03</span>
+          <span class="stepper__tab-label">Lo probamos contigo</span>
+        </button>
+        <button class="stepper__tab" type="button" role="tab" id="step-tab-4" aria-selected="false" aria-controls="step-panel-4" tabindex="-1" data-step="4">
+          <span class="stepper__tab-index">04</span>
+          <span class="stepper__tab-label">Lo ponemos en producción</span>
+        </button>
+        <button class="stepper__tab" type="button" role="tab" id="step-tab-5" aria-selected="false" aria-controls="step-panel-5" tabindex="-1" data-step="5">
+          <span class="stepper__tab-index">05</span>
+          <span class="stepper__tab-label">Te acompañamos en su evolución</span>
+        </button>
       </div>
-      <div class="timeline__item">
-        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
-        <div>
-          <div class="timeline__label">2. Diseñamos tu agente</div>
-          <p class="timeline__text">Le damos nombre, tono y las respuestas correctas para tu operación específica.</p>
+
+      <div class="stepper__panel">
+        <div class="stepper__panel-item is-active" id="step-panel-1" role="tabpanel" aria-labelledby="step-tab-1" tabindex="0" data-step-panel="1">
+          <span class="stepper__panel-index">01</span>
+          <h3 class="stepper__panel-title">Conversamos sobre tu negocio</h3>
+          <p class="stepper__panel-text">Entendemos cómo atiendes hoy, qué preguntas se repiten y qué es lo que más tiempo te quita.</p>
         </div>
-      </div>
-      <div class="timeline__item">
-        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
-        <div>
-          <div class="timeline__label">3. Lo probamos contigo</div>
-          <p class="timeline__text">Revisamos juntos las conversaciones antes de que hable con un solo cliente real.</p>
+        <div class="stepper__panel-item" id="step-panel-2" role="tabpanel" aria-labelledby="step-tab-2" tabindex="0" data-step-panel="2">
+          <span class="stepper__panel-index">02</span>
+          <h3 class="stepper__panel-title">Diseñamos tu agente</h3>
+          <p class="stepper__panel-text">Le damos nombre, tono y las respuestas correctas para tu operación específica.</p>
         </div>
-      </div>
-      <div class="timeline__item">
-        <div class="timeline__marker"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
-        <div>
-          <div class="timeline__label">4. Lo ponemos en producción</div>
-          <p class="timeline__text">Empieza a atender tu WhatsApp de verdad, con supervisión cercana los primeros días.</p>
+        <div class="stepper__panel-item" id="step-panel-3" role="tabpanel" aria-labelledby="step-tab-3" tabindex="0" data-step-panel="3">
+          <span class="stepper__panel-index">03</span>
+          <h3 class="stepper__panel-title">Lo probamos contigo</h3>
+          <p class="stepper__panel-text">Revisamos juntos las conversaciones antes de que hable con un solo cliente real.</p>
         </div>
-      </div>
-      <div class="timeline__item">
-        <div class="timeline__marker"><span class="timeline__dot"></span></div>
-        <div>
-          <div class="timeline__label">5. Te acompañamos en su evolución</div>
-          <p class="timeline__text">Seguimos ajustando el agente con base en las conversaciones reales que va teniendo.</p>
+        <div class="stepper__panel-item" id="step-panel-4" role="tabpanel" aria-labelledby="step-tab-4" tabindex="0" data-step-panel="4">
+          <span class="stepper__panel-index">04</span>
+          <h3 class="stepper__panel-title">Lo ponemos en producción</h3>
+          <p class="stepper__panel-text">Empieza a atender tu WhatsApp de verdad, con supervisión cercana los primeros días.</p>
+        </div>
+        <div class="stepper__panel-item" id="step-panel-5" role="tabpanel" aria-labelledby="step-tab-5" tabindex="0" data-step-panel="5">
+          <span class="stepper__panel-index">05</span>
+          <h3 class="stepper__panel-title">Te acompañamos en su evolución</h3>
+          <p class="stepper__panel-text">Seguimos ajustando el agente con base en las conversaciones reales que va teniendo.</p>
         </div>
       </div>
     </div>
@@ -345,7 +390,7 @@
 <section id="casos" class="bg-off">
   <div class="container">
     <div class="section-header" data-reveal>
-      <span class="section-label">Caso de éxito</span>
+      <span class="section-label" style="color:var(--color-mint-dark);">Caso de éxito</span>
       <h2 class="section-heading">Bernardo, el agente de Clínica Dental Tu Sonrisa</h2>
     </div>
 
@@ -356,7 +401,7 @@
             <span class="case-study__agent-avatar">B</span>
             <span>Bernardo — Tu Sonrisa</span>
           </div>
-          <span class="tag">En producción</span>
+          <span class="tag" style="color:var(--color-mint-dark);">En producción</span>
         </div>
         <p style="color:var(--color-gray); font-size: var(--fs-body); line-height:1.6;">Clínica Dental Tu Sonrisa necesitaba una forma de atender WhatsApp que no dependiera de que alguien del equipo estuviera disponible en ese momento. Bernardo no es un menú automatizado: es la forma en que Tu Sonrisa decidió que su clínica hablara por WhatsApp — con nombre y personalidad propios, diseñado específicamente para su operación.</p>
         <div class="case-study__result-tags">
@@ -404,6 +449,8 @@
 
 <!-- ============================== POR QUÉ AETHERIA ====================== -->
 <section id="por-que" class="why">
+  <div class="glow glow--mint" aria-hidden="true"></div>
+  <div class="glow glow--navy" aria-hidden="true"></div>
   <div class="container">
     <p class="section-label" style="color:var(--color-mint);">Por qué Aetheria</p>
     <h2 class="why__quote" data-reveal>"Entendemos las clínicas desde adentro, no solo la tecnología."</h2>
@@ -432,9 +479,10 @@
 </section>
 
 <!-- ============================== CTA FINAL ============================= -->
-<section id="contacto" class="cta-final">
+<section id="contacto" class="cta-final section-fade-bottom">
+  <div class="glow glow--mint" aria-hidden="true"></div>
   <div class="container">
-    <h2 class="cta-final__title" data-reveal>¿Cuánto de tu WhatsApp podría estar atendiendo un agente de Aetheria?</h2>
+    <h2 class="cta-final__title" data-reveal>¿Cuánto de tu WhatsApp podría estar atendiendo <span class="text-gradient">un agente de Aetheria</span>?</h2>
     <p class="cta-final__sub" data-reveal>Cuéntanos cómo funciona tu negocio y diseñemos juntos el nuevo miembro de tu equipo.</p>
     <div class="cta-final__actions" data-reveal>
       <a href="#" data-whatsapp data-cta="ctafinal-whatsapp" class="btn btn-primary">
@@ -454,6 +502,17 @@
         <div class="contact__intro">
           <h3>¿Prefieres contarnos por escrito?</h3>
           <p>Completa este formulario y te contactamos para revisar tu caso. Sin compromiso.</p>
+
+          <div class="contact__shortcut">
+            <div class="contact__shortcut-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <strong>¿Prefieres ir directo?</strong>
+              <p>Escríbenos por WhatsApp y te respondemos ahí mismo.</p>
+              <a href="#" data-whatsapp data-cta="form-whatsapp-shortcut" class="contact__shortcut-link">Hablar por WhatsApp →</a>
+            </div>
+          </div>
         </div>
 
         <form class="form" data-quote-form novalidate>

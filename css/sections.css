@@ -20,12 +20,57 @@ section[id] {
 .hero__grid > *,
 .showreel__grid > *,
 .case-study > *,
-.contact__grid > * {
+.contact__grid > *,
+.spotlight > * {
   min-width: 0;
 }
 
 .bg-navy {
   background: var(--color-navy);
+}
+
+/* ── Atmosphere: glow blobs + soft section transitions ───────────────────
+   Dark sections get two blurred radial-gradient blobs (mint + navy-light)
+   instead of a flat color fill, and a gradient fade at the bottom so the
+   cut into the next (light) section reads as a blend, not a hard edge. */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow--mint {
+  width: 34rem;
+  height: 34rem;
+  top: -14rem;
+  right: -10rem;
+  background: radial-gradient(circle, rgba(0, 229, 195, 0.32) 0%, transparent 70%);
+}
+
+.glow--navy {
+  width: 28rem;
+  height: 28rem;
+  bottom: -10rem;
+  left: -8rem;
+  background: radial-gradient(circle, rgba(26, 46, 74, 0.9) 0%, transparent 70%);
+}
+
+.section-fade-bottom {
+  overflow: hidden;
+}
+
+.section-fade-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  background: linear-gradient(to bottom, transparent, var(--color-off));
+  pointer-events: none;
+  z-index: 1;
 }
 
 .bg-off {
@@ -39,6 +84,7 @@ section[id] {
 /* ── HERO ─────────────────────────────────────────────────────────────── */
 .hero {
   background: var(--color-navy);
+  background-image: var(--texture-grain);
   padding-top: calc(var(--section-pad-y) + 3.5rem);
   overflow: hidden;
   position: relative;
@@ -72,7 +118,7 @@ section[id] {
   font-size: var(--fs-h1);
   font-weight: 800;
   color: var(--color-white);
-  line-height: 1.08;
+  line-height: 1.15;
   margin-top: var(--space-sm);
 }
 
@@ -111,11 +157,38 @@ section[id] {
 }
 
 .problem-card {
-  background: var(--color-white);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4FAF9 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   border-top: 3px solid var(--color-mint);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(0, 229, 195, 0.15);
+}
+
+/* Cursor-following spotlight — a soft mint glow that tracks the pointer
+   inside the card, set via --spot-x/--spot-y in js/animations.js. */
+.problem-card::before,
+.capability-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(0, 229, 195, 0.18), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.problem-card:hover::before,
+.capability-card:hover::before {
+  opacity: 1;
 }
 
 .problem-card__icon {
@@ -147,6 +220,7 @@ section[id] {
   font-size: var(--fs-h3);
   font-weight: 700;
   color: var(--color-navy);
+  line-height: 1.3;
   text-align: center;
   max-width: 42ch;
   margin-inline: auto;
@@ -216,6 +290,8 @@ section[id] {
 /* ── CÓMO FUNCIONA / SHOWREEL ─────────────────────────────────────────── */
 .showreel {
   background: var(--color-navy);
+  background-image: var(--texture-grain);
+  overflow: hidden;
 }
 
 .showreel__grid {
@@ -228,7 +304,7 @@ section[id] {
 .showreel__caption {
   margin-top: var(--space-sm);
   font-size: var(--fs-label);
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.55);
   text-align: center;
 }
 
@@ -239,6 +315,81 @@ section[id] {
 }
 
 /* ── CAPACIDADES ──────────────────────────────────────────────────────── */
+.spotlight {
+  display: grid;
+  gap: var(--space-xl);
+  background: var(--color-navy);
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.spotlight__glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(0, 229, 195, 0.35) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.spotlight__mark {
+  width: 88px;
+  height: 88px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 8px 24px rgba(0, 229, 195, 0.3));
+}
+
+.spotlight__content {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.25;
+  margin-top: 4px;
+  margin-bottom: var(--space-md);
+}
+
+.spotlight__list {
+  position: relative;
+  padding-left: var(--space-md);
+  border-left: 2px solid rgba(0, 229, 195, 0.25);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.spotlight__item strong {
+  display: block;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-mint);
+  margin-bottom: 4px;
+}
+
+.spotlight__item p {
+  font-size: var(--fs-body);
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.55;
+}
+
 .capacidades__grid {
   display: grid;
   gap: var(--space-md);
@@ -247,16 +398,19 @@ section[id] {
 }
 
 .capability-card {
-  background: var(--color-white);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4FAF9 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .capability-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), 0 0 32px rgba(0, 229, 195, 0.18);
+  border-color: rgba(0, 229, 195, 0.3);
 }
 
 .capability-card__icon {
@@ -281,6 +435,7 @@ section[id] {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-navy);
+  line-height: 1.3;
   margin-bottom: var(--space-sm);
 }
 
@@ -305,11 +460,110 @@ section[id] {
   flex-shrink: 0;
 }
 
+/* ── CÓMO TRABAJAMOS (stepper interactivo) ────────────────────────────── */
+.stepper {
+  margin-top: var(--space-lg);
+}
+
+.stepper__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--space-lg);
+}
+
+.stepper__tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--color-gray);
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.stepper__tab-index {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-mint-dark);
+  transition: color var(--transition-base);
+}
+
+.stepper__tab:hover:not(.is-active) {
+  border-color: var(--color-mint-2);
+  color: var(--color-navy);
+}
+
+.stepper__tab.is-active {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+  box-shadow: 0 8px 24px rgba(10, 22, 40, 0.18);
+}
+
+.stepper__tab.is-active .stepper__tab-index {
+  color: var(--color-mint);
+}
+
+.stepper__panel {
+  position: relative;
+  background: var(--color-off);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  min-height: 190px;
+}
+
+.stepper__panel-item {
+  display: none;
+}
+
+.stepper__panel-item.is-active {
+  display: block;
+  animation: reveal-up 380ms ease forwards;
+}
+
+.stepper__panel-index {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgba(0, 229, 195, 0.4);
+  display: block;
+}
+
+.stepper__panel-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.25;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.stepper__panel-text {
+  font-size: var(--fs-body-lg);
+  color: var(--color-gray);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
 /* ── CASO DE ÉXITO ────────────────────────────────────────────────────── */
 .case-study {
   display: grid;
   gap: var(--space-2xl);
   margin-top: var(--space-lg);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
 }
 
 .case-study__header {
@@ -385,7 +639,7 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-mint-2);
+  color: var(--color-mint-dark);
   margin-bottom: 4px;
 }
 
@@ -413,6 +667,8 @@ section[id] {
 /* ── POR QUÉ AETHERIA ─────────────────────────────────────────────────── */
 .why {
   background: var(--color-navy);
+  background-image: var(--texture-grain);
+  overflow: hidden;
 }
 
 .why__quote {
@@ -421,7 +677,7 @@ section[id] {
   font-weight: 700;
   color: var(--color-white);
   max-width: 24ch;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .why__grid {
@@ -457,6 +713,7 @@ section[id] {
   font-family: var(--font-display);
   font-size: var(--fs-body-lg);
   color: var(--color-white);
+  line-height: 1.3;
   text-align: center;
 }
 
@@ -468,7 +725,9 @@ section[id] {
 /* ── CTA FINAL + FORM ─────────────────────────────────────────────────── */
 .cta-final {
   background: var(--color-navy);
+  background-image: var(--texture-grain);
   text-align: center;
+  overflow: hidden;
 }
 
 .cta-final__title {
@@ -476,6 +735,7 @@ section[id] {
   font-size: var(--fs-h2);
   font-weight: 800;
   color: var(--color-white);
+  line-height: 1.15;
   max-width: 22ch;
   margin-inline: auto;
 }
@@ -503,6 +763,7 @@ section[id] {
 .contact__panel {
   background: var(--color-white);
   border-radius: var(--radius-lg);
+  border-top: 3px solid var(--color-mint);
   box-shadow: var(--shadow-lg);
   padding: clamp(var(--space-lg), 5vw, var(--space-2xl));
   margin-top: calc(var(--space-2xl) * -1.6);
@@ -519,12 +780,66 @@ section[id] {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--color-navy);
+  line-height: 1.25;
 }
 
 .contact__intro p {
   margin-top: 6px;
   font-size: var(--fs-small);
   color: var(--color-gray);
+}
+
+.contact__shortcut {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  margin-top: var(--space-xl);
+  padding: var(--space-md);
+  background: linear-gradient(160deg, #F4FAF9 0%, #EDF7F5 100%);
+  border: 1px solid rgba(0, 229, 195, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.contact__shortcut-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact__shortcut-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact__shortcut strong {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--color-navy);
+  margin-bottom: 2px;
+}
+
+.contact__shortcut p {
+  margin-top: 0;
+  font-size: var(--fs-small);
+  color: var(--color-gray);
+}
+
+.contact__shortcut-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--color-mint-dark);
+}
+
+.contact__shortcut-link:hover {
+  color: var(--color-navy);
 }
 
 /* ── FOOTER ───────────────────────────────────────────────────────────── */
@@ -544,6 +859,7 @@ section[id] {
   font-family: var(--font-display);
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.7);
+  line-height: 1.3;
   max-width: 32ch;
 }
 
@@ -559,7 +875,7 @@ section[id] {
   padding-top: var(--space-lg);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: var(--fs-label);
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .footer__contact {
